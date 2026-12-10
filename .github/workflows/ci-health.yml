@@ -1,0 +1,20 @@
+name: CI health
+
+on:
+  schedule:
+    - cron: "23 6 * * *"
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  ci-health:
+    if: github.event_name == 'schedule' || github.event.workflow_run.event == 'push'
+    uses: unmango/ci/.github/workflows/ci-health.yml@18deb97606f39e4e30ceed68130d98590c4785cb
+    permissions:
+      actions: read
+      issues: write
+      pull-requests: read
